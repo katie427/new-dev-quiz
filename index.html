@@ -245,10 +245,11 @@ function renderResult(){
 render();
 // Embedded on Squarespace: tell the parent page our height, and scroll the quiz into view on each step
 if(window.parent!==window){
-  let last=0,first=true;
+  let last=0;
   const post=()=>{const h=document.documentElement.scrollHeight;if(h!==last){last=h;window.parent.postMessage({ndqHeight:h},'*');}};
   new ResizeObserver(post).observe(document.body);setInterval(post,500);post();
-  new MutationObserver(()=>{if(first){first=false;return;}window.parent.postMessage({ndqScroll:true},'*');}).observe(app,{childList:true});
+  let lastStep=st.step;
+  new MutationObserver(()=>{if(st.step!==lastStep){lastStep=st.step;window.parent.postMessage({ndqScroll:true},'*');}}).observe(app,{childList:true});
 }
 }
 </script>
