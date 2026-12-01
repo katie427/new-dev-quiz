@@ -204,7 +204,6 @@ function renderResult(){
   <div class="figs">
    <div><b>${r.now}</b><span>${r.now===1?'building':'buildings'} selling now ${mn?'in your price range':'near your budget'}</span></div>
    <div><b>${r.soon+r.early}</b><span>coming soon that fit (${r.early} still pre-filing)</span></div>
-   <div><b>${r.contract}</b><span>${r.contract===1?'unit':'units'} in contract or sold at new buildings selling now${st.style!=='a'?' (this building type, all sizes and prices)':' (all sizes and prices)'}${!mn&&r.soldOut12?`. ${r.soldOut12} ${r.soldOut12===1?'building':'buildings'} sold out in the past year`:''}</span></div>
    ${mn?`<div><b>${r.dom==null?'n/a':Math.round(r.dom)}${r.dom==null?'':' days'}</b><span>typical days on market${r.same!=null?`. ${Math.round(r.same*100)}% of sales went to contract the day they listed`:''}</span></div>`
    :`<div><b>${fmtMo}${r.months==null?'':' mo'}</b><span>typical time to sell out${r.same!=null?`, ${Math.round(r.same*100)}% had same-day contracts`:''}</span></div>`}
   </div>
