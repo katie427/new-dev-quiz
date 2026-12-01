@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Dev Search Quiz</title>
+<style>
+/* VOICE Decode: plain, data-led, local, warm but direct
+   IDEA a Decode Data Drop slide you can answer: one hero number, the takeaway, the source
+   PICTURE the difficulty dial, terracotta segments filled to the score, Ortica numeral in the middle
+   COLOUR paper ground, navy ink, olive header and gate panels, terracotta for the one highlight, blush and periwinkle in support
+   TYPE Ortica Linear Light for headings and the score, Degular for everything else
+   LAYOUT olive header with logo, one calm column for questions, result with dial beside verdict, olive gate panel */
+@font-face{font-family:"Ortica Linear";src:url(fonts/OrticaLinear-Light.otf) format("opentype");font-weight:300;font-display:swap}
+@font-face{font-family:Degular;src:url(fonts/Degular-Regular.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:Degular;src:url(fonts/Degular-Semibold.otf) format("opentype");font-weight:600;font-display:swap}
+:root{color-scheme:light;--paper:#fafaf7;--navy:#171752;--olive:#424d36;--terra:#e3704f;--blush:#edcfbf;--peri:#999ebd;--line:#dcdde6;--disp:"Ortica Linear",Georgia,serif;--sans:Degular,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--navy);font:17px/1.5 var(--sans);overflow-x:clip}
+.top{background:var(--olive);color:var(--paper);padding:clamp(22px,4vw,40px) max(5vw,16px) clamp(24px,4vw,40px)}
+.top .in{max-width:720px;margin:0 auto;padding:0 16px}
+.logo{display:block;height:34px;width:auto;margin-bottom:clamp(22px,4vw,36px)}
+.kick{font:400 13px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--blush);margin:0 0 10px}
+.top h1{font:300 clamp(34px,5.6vw,52px)/1.05 var(--disp);letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+.top h1 em{font-style:normal;color:var(--blush)}
+.top p{margin:0;max-width:34em;color:var(--paper)}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(22px,3vw,36px) 16px 48px}
+.prog{display:flex;gap:6px;margin-bottom:20px}
+.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--terra)}
+.q h2{font:300 clamp(28px,4vw,36px)/1.1 var(--disp);margin:0 0 6px}
+.q .hint{color:var(--olive);margin:0 0 18px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:400 16px var(--sans);min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--peri);background:var(--paper);color:var(--navy);cursor:pointer}
+.chip:hover{border-color:var(--navy)}
+.chip small{display:block;font-size:12px;line-height:1.3;opacity:.75;margin-top:2px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--paper)}
+.chip:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.btn{font:600 14px var(--sans);letter-spacing:.3em;text-transform:uppercase;min-height:48px;padding:12px 26px;border-radius:999px;border:0;background:var(--navy);color:var(--paper);cursor:pointer}
+.btn[disabled]{opacity:.35;cursor:default}
+.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--peri)}
+.dialbox{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:6px}
+.fig{position:relative;aspect-ratio:1.6}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.verdict .kick{color:var(--olive);margin-bottom:6px}
+.verdict h2{font:300 clamp(34px,5vw,48px)/1.02 var(--disp);margin:0 0 8px;color:var(--navy)}
+.verdict p{margin:0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--navy);border-bottom:1px solid var(--line);margin:22px 0}
+.figs div{padding:16px 12px 16px 0}
+.figs div+div{padding-left:14px;border-left:1px solid var(--line)}
+.figs b{display:block;font:300 clamp(36px,5vw,46px)/1 var(--disp);white-space:nowrap;color:var(--navy);margin-bottom:6px}
+.figs span{font-size:15px;color:var(--olive)}
+.tip{border-left:3px solid var(--terra);padding:4px 0 4px 14px;margin:0 0 22px}
+.gate{background:var(--olive);color:var(--paper);padding:clamp(20px,3.4vw,30px)}
+.gate .kick{color:var(--blush)}
+.gate h3{font:300 clamp(30px,4.4vw,38px)/1.05 var(--disp);margin:0 0 8px}
+.gate h3 em{font-style:normal;color:var(--blush)}
+.gate ul{margin:10px 0 18px;padding-left:20px}
+.gate .btn{background:var(--blush);color:var(--navy)}
+.blur{display:grid;gap:6px;margin:0 0 18px}
+.blur div{height:38px;background:repeating-linear-gradient(90deg,rgba(250,250,247,.35) 0 58%,transparent 58% 62%,rgba(250,250,247,.25) 62% 80%,transparent 80%);filter:blur(3px)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+input,textarea{width:100%;font:16px var(--sans);padding:11px 12px;border-radius:0;border:1.5px solid transparent;background:var(--paper);color:var(--navy)}
+.field{margin-bottom:12px}
+.optin{display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:15px;line-height:1.4;cursor:pointer}
+.optin input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--blush)}
+.small{font-size:13px;line-height:1.45;margin-top:16px;opacity:.85}
+.done{padding:4px 0}
+.again{margin-top:22px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);margin-top:32px;padding-top:16px;font-size:14px;color:var(--olive)}
+.foot img{height:22px;width:auto}
+@media(max-width:600px){.dialbox{grid-template-columns:1fr}.fig{max-width:300px;margin:0 auto;width:100%}.row{grid-template-columns:1fr}.figs{grid-template-columns:1fr}.figs div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<img class="logo" src="logo-paper.png" alt="Decode Real Estate">
+<p class="kick">New development · Brooklyn and Manhattan</p>
+<h1>How hard will your <em>new development</em> search be?</h1>
+<p>Six quick questions. Your score comes from 366 new developments I track in Brooklyn and Manhattan, from first filing to sold out.</p>
+</div></header>
+<main class="wrap" id="app"></main>
+<script>
+{
+const D={"updated":"2026-11-30","n":{"bk":296,"mn":70},"b":{"bk":{"bands":[1000000.0,1500000.0,2000000.0,2500000.0,3000000.0,4000000.0,5000000.0,null],"nb":{"Bedford-Stuyvesant":{"speed":{"a":{"n":24,"dom":86.5,"months":13.6,"soldOutN":6,"sameDay":0.19},"e":{"n":4,"dom":36.0,"months":null,"soldOutN":0,"sameDay":1.0},"b":{"n":2,"dom":55.0,"months":null,"soldOutN":0,"sameDay":0.0}},"cells":{"a":{"1":{"0":[3,8.0,0,0,1,3.5,1,3.5],"2":[0,0,0,0,1,3.2,0,0]},"2":{"1":[5,12.0,0,0,3,9.5,1,5.0],"0":[5,32.0,1,8.0,3,20.5,1,3.5],"2":[0,0,3,7.0,0,0,0,0],"3":[0,0,1,1.67,1,11.2,0,0]},"3":{"1":[3,21.5,3,9.0,5,23.5,0,0],"2":[2,3.5,2,5.0,2,4.5,1,2.0],"5":[0,0,0,0,1,2.5,0,0],"3":[0,0,1,1.67,1,2.5,1,4.0],"4":[0,0,0,0,1,12.8,0,0],"0":[0,0,0,0,1,7.0,0,0]},"4":{"4":[0,0,0,0,3,7.0,1,4.0],"5":[0,0,0,0,2,7.3,1,3.0],"6":[0,0,0,0,1,2.5,0,0],"3":[0,0,1,1.67,2,4.5,1,2.0],"2":[0,0,3,9.33,2,7.0,0,0],"1":[0,0,0,0,1,7.0,0,0]},"0":{"1":[0,0,1,2.67,0,0,0,0]}},"e":{"3":{"1":[1,16.5,1,5.0,2,16.0,0,0],"2":[0,0,2,5.0,1,3.0,0,0],"5":[0,0,0,0,1,2.5,0,0],"3":[0,0,1,1.67,1,2.5,1,4.0],"4":[0,0,0,0,1,12.8,0,0],"0":[0,0,0,0,1,7.0,0,0]},"2":{"0":[2,23.5,0,0,1,12.0,0,0],"2":[0,0,2,5.0,0,0,0,0],"3":[0,0,1,1.67,1,11.2,0,0]},"0":{"1":[0,0,1,2.67,0,0,0,0]},"4":{"6":[0,0,0,0,1,2.5,0,0],"3":[0,0,1,1.67,1,3.0,0,0],"4":[0,0,0,0,0,0,1,4.0],"2":[0,0,2,7.33,1,3.0,0,0],"5":[0,0,0,0,2,7.3,0,0],"1":[0,0,0,0,1,7.0,0,0]},"1":{"2":[0,0,0,0,1,3.2,0,0]}},"b":{"3":{"1":[0,0,2,4.0,2,4.0,0,0],"2":[1,1.5,0,0,1,1.5,0,0]},"4":{"4":[0,0,0,0,1,2.0,0,0],"3":[0,0,0,0,1,1.5,0,0],"2":[0,0,1,2.0,1,4.0,0,0]},"2":{"1":[2,3.5,0,0,2,6.0,1,5.0],"2":[0,0,1,2.0,0,0,0,0]}}},"tbd":[5,25.0]},"Boerum Hill":{"speed":{"a":{"n":3,"dom":39.0,"months":null,"soldOutN":0,"sameDay":0.0},"e":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null},"b":{"n":1,"dom":133.0,"months":null,"soldOutN":0,"sameDay":0.0}},"cells":{"a":{"1":{"2":[1,0.5,0,0,0,0,0,0]},"2":{"3":[1,0.5,0,0,0,0,0,0]},"4":{"6":[1,1.0,0,0,0,0,0,0]}},"e":{},"b":{"4":{"6":[1,1.0,0,0,0,0,0,0]}}},"tbd":[1,3.0]},"Brooklyn Heights":{"speed":{"a":{"n":4,"dom":28.0,"months":2.4,"soldOutN":2,"sameDay":0.0},"e":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null},"b":{"n":2,"dom":null,"months":null,"soldOutN":0,"sameDay":null}},"cells":{"a":{"3":{"4":[1,1.5,0,0,0,0,0,0],"7":[0,0,1,1.0,1,24.4,0,0],"5":[1,2.0,0,0,0,0,0,0]},"4":{"7":[1,1.5,1,1.0,1,9.15,0,0],"6":[0,0,0,0,1,3.0,0,0]},"1":{"5":[0,0,0,0,1,6.1,0,0]},"2":{"6":[0,0,0,0,1,21.35,0,0],"5":[1,2.0,0,0,0,0,0,0]}},"e":{"3":{"7":[0,0,1,1.0,1,24.4,0,0]},"4":{"7":[0,0,1,1.0,1,9.15,0,0]},"1":{"5":[0,0,0,0,1,6.1,0,0]},"2":{"6":[0,0,0,0,1,21.35,0,0]}},"b":{"3":{"4":[1,1.5,0,0,0,0,0,0],"7":[0,0,1,1.0,0,0,0,0],"5":[1,2.0,0,0,0,0,0,0]},"4":{"7":[1,1.5,1,1.0,0,0,0,0],"6":[0,0,0,0,1,3.0,0,0]},"2":{"5":[1,2.0,0,0,0,0,0,0]}}},"tbd":[2,46.0]},"Bushwick":{"speed":{"a":{"n":5,"dom":114.0,"months":null,"soldOutN":0,"sameDay":0.2},"e":{"n":2,"dom":106.0,"months":null,"soldOutN":0,"sameDay":0.5},"b":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null}},"cells":{"a":{"0":{"0":[2,1.34,0,0,1,5.0,0,0]},"1":{"0":[2,2.5,1,2.0,2,9.0,0,0],"1":[2,1.34,0,0,0,0,0,0]},"2":{"0":[1,0.0,0,0,1,4.0,0,0],"1":[4,3.84,1,2.0,0,0,0,0]},"3":{"1":[0,0,1,2.0,0,0,0,0]}},"e":{"0":{"0":[1,0.67,0,0,1,5.0,0,0]},"1":{"0":[1,2.0,0,0,1,5.0,0,0],"1":[1,0.67,0,0,0,0,0,0]},"2":{"1":[2,2.67,0,0,0,0,0,0]}},"b":{}},"tbd":[0,0]},"Carroll Gardens":{"speed":{"a":{"n":11,"dom":33.5,"months":2.2,"soldOutN":7,"sameDay":0.4},"e":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null},"b":{"n":8,"dom":51.0,"months":1.7,"soldOutN":4,"sameDay":0.43}},"cells":{"a":{"1":{"1":[1,0.33,0,0,0,0,0,0],"2":[0,0,0,0,1,2.2,0,0]},"2":{"2":[2,0.83,0,0,0,0,0,0],"3":[1,1.5,0,0,1,7.7,0,0],"1":[0,0,0,0,1,8.0,0,0]},"3":{"3":[2,0.83,0,0,3,8.5,0,0],"5":[1,1.5,1,2.0,1,8.8,0,0],"4":[0,0,0,0,2,8.0,1,4.0],"6":[0,0,1,1.0,0,0,0,0],"2":[0,0,0,0,2,5.0,0,0]},"4":{"6":[1,2.0,2,3.0,2,5.3,0,0],"5":[0,0,0,0,2,5.5,2,8.0],"7":[0,0,0,0,1,2.0,0,0],"3":[0,0,0,0,2,5.0,0,0],"4":[0,0,0,0,1,3.0,0,0]}},"e":{"3":{"5":[0,0,1,2.0,1,8.8,0,0]},"4":{"6":[0,0,1,2.0,1,3.3,0,0]},"1":{"2":[0,0,0,0,1,2.2,0,0]},"2":{"3":[0,0,0,0,1,7.7,0,0]}},"b":{"1":{"1":[1,0.33,0,0,0,0,0,0]},"2":{"2":[2,0.83,0,0,0,0,0,0],"3":[1,1.5,0,0,0,0,0,0]},"3":{"3":[2,0.83,0,0,1,4.0,0,0],"4":[0,0,0,0,2,8.0,0,0],"5":[1,1.5,0,0,0,0,0,0],"6":[0,0,1,1.0,0,0,0,0],"2":[0,0,0,0,1,2.0,0,0]},"4":{"6":[1,2.0,1,1.0,1,2.0,0,0],"5":[0,0,0,0,1,4.0,1,4.0],"7":[0,0,0,0,1,2.0,0,0],"3":[0,0,0,0,1,2.0,0,0]}}},"tbd":[0,0]},"Clinton Hill":{"speed":{"a":{"n":3,"dom":57.0,"months":6.0,"soldOutN":1,"sameDay":0.33},"e":{"n":2,"dom":48.5,"months":6.0,"soldOutN":1,"sameDay":0.0},"b":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null}},"cells":{"a":{"1":{"0":[1,0.33,0,0,1,1.5,0,0],"1":[1,4.0,0,0,0,0,2,6.5]},"2":{"1":[2,4.33,0,0,2,5.0,0,0],"2":[0,0,0,0,0,0,4,20.25],"3":[0,0,0,0,0,0,1,5.5],"0":[0,0,0,0,1,5.25,0,0]},"3":{"1":[1,0.33,0,0,1,6.0,0,0],"2":[1,4.0,0,0,2,5.0,0,0],"4":[0,0,0,0,0,0,2,11.5],"3":[0,0,0,0,1,4.0,1,6.0]},"4":{"4":[0,0,0,0,2,14.0,0,0],"5":[0,0,0,0,0,0,1,2.25],"2":[0,0,0,0,1,2.25,0,0]}},"e":{"1":{"1":[1,4.0,0,0,0,0,2,6.5],"0":[0,0,0,0,1,1.5,0,0]},"2":{"1":[1,4.0,0,0,0,0,0,0],"2":[0,0,0,0,0,0,3,16.25],"3":[0,0,0,0,0,0,1,5.5],"0":[0,0,0,0,1,5.25,0,0]},"3":{"2":[1,4.0,0,0,0,0,0,0],"4":[0,0,0,0,0,0,2,11.5],"3":[0,0,0,0,1,4.0,1,6.0],"1":[0,0,0,0,1,6.0,0,0]},"4":{"4":[0,0,0,0,2,14.0,0,0],"5":[0,0,0,0,0,0,1,2.25],"2":[0,0,0,0,1,2.25,0,0]}},"b":{"2":{"1":[0,0,0,0,2,5.0,0,0],"2":[0,0,0,0,0,0,1,4.0]},"3":{"2":[0,0,0,0,2,5.0,0,0]}}},"tbd":[1,30.0]},"Cobble Hill":{"speed":{"a":{"n":2,"dom":39.0,"months":2.7,"soldOutN":1,"sameDay":1.0},"e":{"n":1,"dom":42.0,"months":null,"soldOutN":0,"sameDay":1.0},"b":{"n":1,"dom":36.0,"months":2.7,"soldOutN":1,"sameDay":1.0}},"cells":{"a":{"1":{"5":[1,1.5,0,0,0,0,0,0]},"2":{"6":[1,1.5,0,0,0,0,0,0],"7":[0,0,1,1.0,0,0,0,0]},"3":{"7":[1,1.5,0,0,0,0,0,0]},"4":{"7":[1,1.5,0,0,0,0,0,0],"6":[0,0,1,1.0,1,4.0,0,0]}},"e":{"1":{"5":[1,1.5,0,0,0,0,0,0]},"2":{"6":[1,1.5,0,0,0,0,0,0]},"3":{"7":[1,1.5,0,0,0,0,0,0]},"4":{"7":[1,1.5,0,0,0,0,0,0]}},"b":{"4":{"6":[0,0,1,1.0,1,4.0,0,0]},"2":{"7":[0,0,1,1.0,0,0,0,0]}}},"tbd":[0,0]},"Crown Heights":{"speed":{"a":{"n":18,"dom":64.0,"months":5.9,"soldOutN":6,"sameDay":0.07},"e":{"n":4,"dom":75.5,"months":null,"soldOutN":0,"sameDay":0.5},"b":{"n":3,"dom":32.0,"months":3.2,"soldOutN":1,"sameDay":0.0}},"cells":{"a":{"0":{"1":[1,2.0,0,0,0,0,0,0],"0":[3,5.16,1,4.75,2,5.95,0,0]},"1":{"1":[2,3.0,0,0,1,7.7,0,0],"0":[5,15.16,3,16.5,2,10.9,1,3.0]},"2":{"2":[2,4.5,0,0,0,0,1,4.0],"0":[3,6.66,2,7.0,1,12.0,0,0],"1":[2,3.0,1,4.75,3,20.2,1,3.0]},"3":{"4":[1,2.0,0,0,0,0,0,0],"3":[1,2.5,0,0,0,0,1,4.0],"1":[1,3.0,0,0,0,0,0,0],"2":[0,0,0,0,3,16.4,1,5.0]},"4":{"3":[0,0,0,0,1,0.85,0,0]}},"e":{"0":{"1":[1,2.0,0,0,0,0,0,0],"0":[1,3.33,1,4.75,2,5.95,0,0]},"1":{"1":[1,2.0,0,0,1,7.7,0,0],"0":[1,3.33,1,9.5,2,10.9,0,0]},"2":{"2":[2,4.5,0,0,0,0,0,0],"0":[1,3.33,0,0,1,12.0,0,0],"1":[0,0,1,4.75,3,20.2,0,0]},"3":{"4":[1,2.0,0,0,0,0,0,0],"3":[1,2.5,0,0,0,0,0,0],"2":[0,0,0,0,2,8.4,0,0]},"4":{"3":[0,0,0,0,1,0.85,0,0]}},"b":{"1":{"0":[2,2.33,0,0,0,0,1,3.0]},"2":{"1":[1,2.0,0,0,0,0,1,3.0],"0":[1,0.33,0,0,0,0,0,0]},"0":{"0":[1,0.33,0,0,0,0,0,0]},"3":{"2":[0,0,0,0,0,0,1,5.0]}}},"tbd":[4,45.0]},"Ditmas Park":{"speed":{"a":{"n":1,"dom":null,"months":null,"soldOutN":0,"sameDay":null},"e":{"n":1,"dom":null,"months":null,"soldOutN":0,"sameDay":null},"b":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null}},"cells":{"a":{"1":{"0":[1,4.33,0,0,0,0,0,0]},"2":{"0":[1,4.33,0,0,0,0,0,0]},"3":{"1":[1,4.33,0,0,0,0,0,0]}},"e":{"1":{"0":[1,4.33,0,0,0,0,0,0]},"2":{"0":[1,4.33,0,0,0,0,0,0]},"3":{"1":[1,4.33,0,0,0,0,0,0]}},"b":{}},"tbd":[0,0]},"Downtown Brooklyn":{"speed":{"a":{"n":1,"dom":114.0,"months":null,"soldOutN":0,"sameDay":1.0},"e":{"n":1,"dom":114.0,"months":null,"soldOutN":0,"sameDay":1.0},"b":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null}},"cells":{"a":{"0":{"0":[0,0,0,0,1,15.7,0,0]},"1":{"1":[0,0,0,0,1,54.95,0,0],"2":[1,33.5,0,0,0,0,0,0]},"2":{"1":[0,0,0,0,1,62.8,0,0],"3":[1,33.5,0,0,0,0,0,0]},"3":{"2":[0,0,0,0,1,23.55,0,0]}},"e":{"0":{"0":[0,0,0,0,1,15.7,0,0]},"1":{"1":[0,0,0,0,1,54.95,0,0],"2":[1,33.5,0,0,0,0,0,0]},"2":{"1":[0,0,0,0,1,62.8,0,0],"3":[1,33.5,0,0,0,0,0,0]},"3":{"2":[0,0,0,0,1,23.55,0,0]}},"b":{}},"tbd":[1,16.0]},"Fort Greene":{"speed":{"a":{"n":1,"dom":3.0,"months":null,"soldOutN":0,"sameDay":0.0},"e":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null},"b":{"n":1,"dom":3.0,"months":null,"soldOutN":0,"sameDay":0.0}},"cells":{"a":{},"e":{},"b":{}},"tbd":[5,315.0]},"Gowanus":{"speed":{"a":{"n":2,"dom":313.0,"months":null,"soldOutN":0,"sameDay":0.0},"e":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null},"b":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null}},"cells":{"a":{"3":{"2":[1,1.0,0,0,1,8.0,0,0],"3":[0,0,0,0,1,3.5,0,0]},"2":{"2":[0,0,0,0,1,3.5,0,0]}},"e":{"2":{"2":[0,0,0,0,1,3.5,0,0]},"3":{"3":[0,0,0,0,1,3.5,0,0]}},"b":{}},"tbd":[0,0]},"Greenpoint":{"speed":{"a":{"n":6,"dom":39.5,"months":1.3,"soldOutN":1,"sameDay":0.5},"e":{"n":3,"dom":39.5,"months":1.3,"soldOutN":1,"sameDay":0.5},"b":{"n":1,"dom":79.0,"months":1.3,"soldOutN":1,"sameDay":0.0}},"cells":{"a":{"1":{"1":[1,3.0,0,0,1,3.5,0,0],"2":[0,0,0,0,1,13.6,0,0]},"2":{"1":[1,3.0,0,0,1,3.5,0,0],"2":[0,0,0,0,1,7.0,0,0],"3":[1,1.5,0,0,1,30.6,0,0]},"4":{"5":[0,0,0,0,3,9.9,0,0],"4":[1,4.0,0,0,0,0,0,0],"3":[1,3.0,0,0,0,0,0,0]},"3":{"3":[0,0,0,0,2,5.5,0,0],"4":[1,6.0,0,0,1,20.4,0,0],"5":[1,1.5,0,0,0,0,0,0]}},"e":{"4":{"5":[0,0,0,0,2,7.4,0,0],"4":[1,4.0,0,0,0,0,0,0]},"1":{"2":[0,0,0,0,1,13.6,0,0]},"2":{"3":[0,0,0,0,1,30.6,0,0]},"3":{"4":[1,6.0,0,0,1,20.4,0,0]}},"b":{"1":{"1":[0,0,0,0,1,3.5,0,0]},"2":{"1":[0,0,0,0,1,3.5,0,0],"2":[0,0,0,0,1,7.0,0,0]},"3":{"3":[0,0,0,0,1,3.0,0,0]}}},"tbd":[0,0]},"Greenwood Heights":{"speed":{"a":{"n":6,"dom":76.5,"months":null,"soldOutN":0,"sameDay":0.5},"e":{"n":3,"dom":183.5,"months":null,"soldOutN":0,"sameDay":0.5},"b":{"n":1,"dom":null,"months":null,"soldOutN":0,"sameDay":null}},"cells":{"a":{"2":{"0":[0,0,0,0,1,5.0,0,0],"2":[1,1.5,0,0,0,0,0,0],"1":[2,11.83,0,0,0,0,0,0]},"0":{"0":[1,1.5,0,0,0,0,0,0]},"1":{"1":[2,11.83,0,0,0,0,0,0]},"3":{"1":[2,3.0,1,3.0,0,0,0,0],"3":[2,12.33,0,0,0,0,0,0],"2":[1,1.0,0,0,0,0,0,0]},"4":{"4":[1,2.0,0,0,0,0,0,0],"2":[0,0,1,3.0,0,0,0,0]}},"e":{"0":{"0":[1,1.5,0,0,0,0,0,0]},"1":{"1":[2,11.83,0,0,0,0,0,0]},"2":{"2":[1,1.5,0,0,0,0,0,0],"1":[1,10.33,0,0,0,0,0,0]},"3":{"1":[1,1.5,0,0,0,0,0,0],"3":[1,10.33,0,0,0,0,0,0]}},"b":{"2":{"0":[0,0,0,0,1,5.0,0,0],"1":[1,1.5,0,0,0,0,0,0]},"3":{"1":[1,1.5,0,0,0,0,0,0]}}},"tbd":[2,16.0]},"Kensington":{"speed":{"a":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null},"e":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null},"b":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null}},"cells":{"a":{"3":{"0":[0,0,0,0,4,6.0,0,0]},"4":{"1":[0,0,0,0,4,6.0,0,0],"6":[0,0,0,0,1,3.0,0,0]}},"e":{},"b":{}},"tbd":[2,14.0]},"Park Slope":{"speed":{"a":{"n":30,"dom":81.0,"months":3.8,"soldOutN":13,"sameDay":0.42},"e":{"n":4,"dom":139.0,"months":11.4,"soldOutN":1,"sameDay":0.75},"b":{"n":7,"dom":19.0,"months":7.4,"soldOutN":2,"sameDay":0.5}},"cells":{"a":{"2":{"1":[0,0,0,0,1,6.0,0,0],"3":[1,2.0,0,0,0,0,0,0],"2":[0,0,0,0,3,22.8,0,0]},"3":{"3":[3,7.0,0,0,5,18.05,0,0],"4":[0,0,0,0,1,4.0,0,0],"2":[1,19.0,0,0,2,10.0,0,0]},"4":{"5":[0,0,0,0,1,4.0,1,4.0],"4":[2,3.0,0,0,2,7.5,0,0],"7":[0,0,0,0,0,0,2,8.0]},"0":{"0":[0,0,0,0,1,3.7,0,0]},"1":{"1":[0,0,0,0,1,12.95,0,0]}},"e":{"2":{"1":[0,0,0,0,1,6.0,0,0],"2":[0,0,0,0,3,22.8,0,0]},"3":{"3":[0,0,0,0,3,13.55,0,0],"2":[1,19.0,0,0,1,6.0,0,0]},"0":{"0":[0,0,0,0,1,3.7,0,0]},"1":{"1":[0,0,0,0,1,12.95,0,0]},"4":{"4":[0,0,0,0,1,6.0,0,0]}},"b":{"2":{"3":[1,2.0,0,0,0,0,0,0]},"4":{"5":[0,0,0,0,1,4.0,1,4.0],"4":[1,3.0,0,0,1,1.5,0,0],"7":[0,0,0,0,0,0,1,5.0]},"3":{"3":[2,6.0,0,0,1,1.5,0,0],"2":[0,0,0,0,1,4.0,0,0]}}},"tbd":[12,67.0]},"Prospect Heights":{"speed":{"a":{"n":4,"dom":52.5,"months":7.4,"soldOutN":1,"sameDay":0.25},"e":{"n":1,"dom":8.0,"months":null,"soldOutN":0,"sameDay":1.0},"b":{"n":3,"dom":63.0,"months":7.4,"soldOutN":1,"sameDay":0.0}},"cells":{"a":{"3":{"4":[1,4.0,0,0,0,0,0,0],"2":[0,0,0,0,1,2.0,0,0]},"2":{"3":[1,1.0,0,0,0,0,0,0],"1":[1,3.0,0,0,0,0,1,9.0]},"4":{"6":[0,0,1,2.0,1,2.0,0,0],"5":[0,0,0,0,1,2.0,0,0],"4":[0,0,0,0,1,3.0,1,14.0],"3":[0,0,0,0,1,2.0,0,0]},"0":{"0":[0,0,0,0,0,0,1,9.0]},"1":{"1":[0,0,0,0,0,0,1,18.0]}},"e":{"3":{"4":[1,4.0,0,0,0,0,0,0]},"4":{"4":[0,0,0,0,0,0,1,14.0]},"0":{"0":[0,0,0,0,0,0,1,9.0]},"1":{"1":[0,0,0,0,0,0,1,18.0]},"2":{"1":[0,0,0,0,0,0,1,9.0]}},"b":{"2":{"3":[1,1.0,0,0,0,0,0,0],"1":[1,3.0,0,0,0,0,0,0]},"4":{"6":[0,0,1,2.0,1,2.0,0,0],"5":[0,0,0,0,1,2.0,0,0],"4":[0,0,0,0,1,3.0,0,0]}}},"tbd":[1,21.0]},"Prospect Lefferts Gardens":{"speed":{"a":{"n":7,"dom":40.0,"months":15.9,"soldOutN":2,"sameDay":0.67},"e":{"n":3,"dom":25.0,"months":null,"soldOutN":0,"sameDay":1.0},"b":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null}},"cells":{"a":{"0":{"0":[1,32.75,0,0,0,0,1,6.75]},"1":{"0":[1,32.75,0,0,0,0,2,18.5]},"2":{"1":[2,32.75,0,0,0,0,0,0],"2":[1,2.5,0,0,0,0,0,0],"0":[0,0,0,0,1,4.0,2,11.75]},"3":{"2":[1,32.75,0,0,0,0,0,0],"3":[1,2.5,0,0,0,0,0,0],"1":[0,0,0,0,1,4.0,0,0]}},"e":{"0":{"0":[1,32.75,0,0,0,0,1,6.75]},"1":{"0":[1,32.75,0,0,0,0,2,18.5]},"2":{"1":[2,32.75,0,0,0,0,0,0],"0":[0,0,0,0,0,0,2,11.75]},"3":{"2":[1,32.75,0,0,0,0,0,0]}},"b":{"1":{"0":[0,0,0,0,0,0,1,5.0]},"2":{"0":[0,0,0,0,0,0,1,5.0]}}},"tbd":[2,15.0]},"Williamsburg":{"speed":{"a":{"n":9,"dom":26.0,"months":null,"soldOutN":0,"sameDay":0.33},"e":{"n":3,"dom":26.0,"months":null,"soldOutN":0,"sameDay":0.33},"b":{"n":1,"dom":82.0,"months":null,"soldOutN":0,"sameDay":0.0}},"cells":{"a":{"2":{"2":[1,3.0,1,7.67,2,3.0,0,0],"3":[1,2.0,1,9.6,0,0,0,0],"4":[2,16.5,1,3.0,0,0,0,0],"0":[0,0,0,0,2,40.4,0,0],"1":[2,6.0,0,0,1,4.0,0,0],"6":[1,1.33,0,0,0,0,0,0]},"3":{"3":[0,0,1,7.67,4,16.5,0,0],"5":[0,0,1,3.6,0,0,0,0],"6":[0,0,1,3.0,0,0,0,0],"2":[1,0.5,0,0,1,5.0,0,0],"4":[1,3.0,0,0,0,0,0,0],"0":[0,0,0,0,1,11.6,0,0],"7":[1,1.33,0,0,0,0,0,0]},"4":{"4":[0,0,0,0,2,6.5,0,0],"7":[0,0,0,0,0,0,1,3.0],"0":[0,0,0,0,1,4.35,0,0],"3":[1,0.5,0,0,0,0,0,0]},"0":{"1":[1,2.5,1,2.4,0,0,0,0],"0":[0,0,0,0,1,30.25,0,0]},"1":{"2":[0,0,1,8.4,0,0,0,0],"0":[0,0,0,0,2,63.4,0,0],"1":[1,2.5,1,7.67,0,0,0,0],"3":[1,1.5,0,0,0,0,0,0],"5":[1,1.33,0,0,0,0,0,0]}},"e":{"3":{"3":[0,0,1,7.67,2,12.5,0,0],"5":[0,0,1,3.6,0,0,0,0],"6":[0,0,1,3.0,0,0,0,0],"4":[1,3.0,0,0,0,0,0,0],"0":[0,0,0,0,1,11.6,0,0],"7":[1,1.33,0,0,0,0,0,0]},"4":{"4":[0,0,0,0,1,3.5,0,0],"0":[0,0,0,0,1,4.35,0,0]},"0":{"1":[0,0,1,2.4,0,0,0,0],"0":[0,0,0,0,1,30.25,0,0]},"1":{"2":[0,0,1,8.4,0,0,0,0],"0":[0,0,0,0,2,63.4,0,0],"1":[0,0,1,7.67,0,0,0,0],"5":[1,1.33,0,0,0,0,0,0]},"2":{"3":[0,0,1,9.6,0,0,0,0],"4":[1,15.0,1,3.0,0,0,0,0],"0":[0,0,0,0,2,40.4,0,0],"2":[1,3.0,1,7.67,0,0,0,0],"6":[1,1.33,0,0,0,0,0,0]}},"b":{"3":{"3":[0,0,0,0,1,2.0,0,0]},"2":{"3":[1,2.0,0,0,0,0,0,0],"1":[0,0,0,0,1,4.0,0,0],"2":[0,0,0,0,1,1.0,0,0]}}},"tbd":[4,20.0]},"Windsor Terrace":{"speed":{"a":{"n":1,"dom":21.0,"months":null,"soldOutN":0,"sameDay":0.0},"e":{"n":1,"dom":21.0,"months":null,"soldOutN":0,"sameDay":0.0},"b":{"n":0,"dom":null,"months":null,"soldOutN":0,"sameDay":null}},"cells":{"a":{"3":{"2":[0,0,0,0,2,14.5,0,0],"1":[1,47.0,0,0,0,0,0,0]},"4":{"3":[0,0,0,0,1,2.5,0,0]},"2":{"3":[0,0,0,0,1,5.0,0,0],"0":[1,47.0,0,0,0,0,0,0],"1":[0,0,0,0,1,8.0,0,0]}},"e":{"3":{"2":[0,0,0,0,1,12.0,0,0],"1":[1,47.0,0,0,0,0,0,0]},"2":{"0":[1,47.0,0,0,0,0,0,0]}},"b":{"3":{"2":[0,0,0,0,1,2.5,0,0]},"4":{"3":[0,0,0,0,1,2.5,0,0]}}},"tbd":[0,0]}}},"mn":{"bands":[2000000.0,4000000.0,6000000.0,10000000.0,null],"nb":{"Downtown":{"speed":{"a":{"n":4,"dom":30.0,"sameDay":0.79,"soldN":19},"e":{"n":3,"dom":12.0,"sameDay":0.83,"soldN":18},"b":{"n":1,"dom":48.0,"sameDay":0.0,"soldN":1}},"cells":{"a":{"x":{"4":[3,25.0,1,2.75,5,41.8,0,0],"2":[2,7.5,1,2.75,6,66.45,0,0],"3":[2,1.5,1,5.5,4,117.3,0,0],"1":[1,7.0,0,0,9,92.6,0,0],"0":[0,0,0,0,4,37.85,0,0]},"t":{"4":[3,25.0,1,2.75,5,41.8,0,0],"3":[1,0.5,1,2.75,4,92.1,0,0],"1":[1,7.0,0,0,2,14.65,0,0],"2":[1,7.0,0,0,4,14.15,0,0]},"s":{"2":[0,0,1,2.75,1,7.2,0,0],"1":[0,0,0,0,4,25.85,0,0],"0":[0,0,0,0,4,37.85,0,0]},"2":{"3":[1,1.0,1,2.75,1,25.2,0,0],"2":[1,0.5,0,0,3,45.1,0,0],"1":[0,0,0,0,6,52.1,0,0]}},"e":{"x":{"4":[3,25.0,1,2.75,5,41.8,0,0],"2":[1,7.0,1,2.75,6,66.45,0,0],"3":[1,1.0,1,5.5,4,117.3,0,0],"1":[1,7.0,0,0,9,92.6,0,0],"0":[0,0,0,0,4,37.85,0,0]},"t":{"4":[3,25.0,1,2.75,5,41.8,0,0],"3":[0,0,1,2.75,4,92.1,0,0],"1":[1,7.0,0,0,2,14.65,0,0],"2":[1,7.0,0,0,4,14.15,0,0]},"s":{"2":[0,0,1,2.75,1,7.2,0,0],"1":[0,0,0,0,4,25.85,0,0],"0":[0,0,0,0,4,37.85,0,0]},"2":{"3":[1,1.0,1,2.75,1,25.2,0,0],"2":[0,0,0,0,3,45.1,0,0],"1":[0,0,0,0,6,52.1,0,0]}},"b":{"x":{"2":[1,0.5,0,0,0,0,0,0],"3":[1,0.5,0,0,0,0,0,0]},"2":{"2":[1,0.5,0,0,0,0,0,0]},"t":{"3":[1,0.5,0,0,0,0,0,0]}}},"tbd":[0,0]},"Midtown":{"speed":{"a":{"n":7,"dom":25.0,"sameDay":0.55,"soldN":64},"e":{"n":7,"dom":25.0,"sameDay":0.55,"soldN":64},"b":{"n":1,"dom":49.0,"sameDay":0.0,"soldN":2}},"cells":{"a":{"x":{"1":[4,174.87,4,137.75,14,613.95,0,0],"2":[2,19.1,3,9.85,7,118.7,0,0],"3":[2,36.0,0,0,2,12.55,0,0],"0":[3,122.53,4,134.4,10,217.8,0,0],"4":[1,17.5,0,0,0,0,0,0]},"s":{"1":[1,14.33,0,0,4,40.5,0,0],"0":[3,70.03,4,76.8,10,217.8,0,0],"2":[1,17.5,0,0,0,0,0,0]},"2":{"1":[3,83.43,3,60.25,14,394.65,0,0],"3":[2,18.0,0,0,0,0,0,0],"0":[1,52.5,1,57.6,0,0,0,0],"2":[0,0,1,5.0,0,0,0,0]},"t":{"2":[1,1.6,2,4.85,7,118.7,0,0],"3":[2,18.0,0,0,2,12.55,0,0],"1":[3,77.1,4,77.5,9,178.8,0,0],"4":[1,17.5,0,0,0,0,0,0]}},"e":{"x":{"1":[4,174.87,4,137.75,14,613.95,0,0],"2":[2,19.1,3,9.85,7,118.7,0,0],"3":[2,36.0,0,0,2,12.55,0,0],"0":[3,122.53,4,134.4,10,217.8,0,0],"4":[1,17.5,0,0,0,0,0,0]},"s":{"1":[1,14.33,0,0,4,40.5,0,0],"0":[3,70.03,4,76.8,10,217.8,0,0],"2":[1,17.5,0,0,0,0,0,0]},"2":{"1":[3,83.43,3,60.25,14,394.65,0,0],"3":[2,18.0,0,0,0,0,0,0],"0":[1,52.5,1,57.6,0,0,0,0],"2":[0,0,1,5.0,0,0,0,0]},"t":{"2":[1,1.6,2,4.85,7,118.7,0,0],"3":[2,18.0,0,0,2,12.55,0,0],"1":[3,77.1,4,77.5,9,178.8,0,0],"4":[1,17.5,0,0,0,0,0,0]}},"b":{"x":{"3":[1,1.0,0,0,0,0,0,0]},"2":{"3":[1,0.5,0,0,0,0,0,0]},"t":{"3":[1,0.5,0,0,0,0,0,0]}}},"tbd":[2,210.0]},"Northern Manhattan":{"speed":{"a":{"n":0,"dom":null,"sameDay":null,"soldN":0},"e":{"n":0,"dom":null,"sameDay":null,"soldN":0},"b":{"n":0,"dom":null,"sameDay":null,"soldN":0}},"cells":{"a":{"x":{"0":[1,1.0,0,0,4,118.4,0,0],"1":[2,3.0,0,0,1,3.6,0,0]},"s":{"0":[0,0,0,0,3,48.9,0,0]},"2":{"0":[0,0,0,0,4,47.9,0,0]},"t":{"0":[1,1.0,0,0,1,21.6,0,0],"1":[2,3.0,0,0,1,3.6,0,0]}},"e":{"x":{"0":[0,0,0,0,3,114.4,0,0],"1":[0,0,0,0,1,3.6,0,0]},"s":{"0":[0,0,0,0,3,48.9,0,0]},"2":{"0":[0,0,0,0,3,43.9,0,0]},"t":{"0":[0,0,0,0,1,21.6,0,0],"1":[0,0,0,0,1,3.6,0,0]}},"b":{"x":{"0":[1,1.0,0,0,1,4.0,0,0],"1":[2,3.0,0,0,0,0,0,0]},"2":{"0":[0,0,0,0,1,4.0,0,0]},"t":{"0":[1,1.0,0,0,0,0,0,0],"1":[2,3.0,0,0,0,0,0,0]}}},"tbd":[0,0]},"Upper East Side":{"speed":{"a":{"n":2,"dom":18.5,"sameDay":0.29,"soldN":7},"e":{"n":2,"dom":18.5,"sameDay":0.29,"soldN":7},"b":{"n":0,"dom":null,"sameDay":null,"soldN":0}},"cells":{"a":{"x":{"1":[1,14.0,1,9.0,1,5.0,0,0],"0":[1,73.0,1,51.0,0,0,0,0],"2":[1,1.0,1,2.4,4,32.0,0,0],"3":[0,0,1,18.0,5,54.0,0,0],"4":[0,0,1,3.6,0,0,0,0]},"t":{"1":[1,14.0,1,9.0,0,0,0,0],"0":[1,36.5,1,24.0,0,0,0,0],"3":[0,0,1,9.6,5,54.0,0,0],"4":[0,0,1,3.6,0,0,0,0],"2":[1,1.0,0,0,3,14.5,0,0]},"s":{"0":[1,18.25,1,6.0,0,0,0,0],"2":[0,0,1,2.4,0,0,0,0],"1":[0,0,0,0,1,5.0,0,0]},"2":{"0":[1,18.25,1,21.0,0,0,0,0],"3":[0,0,1,8.4,0,0,0,0],"2":[0,0,0,0,1,17.5,0,0]}},"e":{"x":{"1":[1,14.0,1,9.0,1,5.0,0,0],"0":[1,73.0,1,51.0,0,0,0,0],"2":[1,1.0,1,2.4,4,32.0,0,0],"3":[0,0,1,18.0,5,54.0,0,0],"4":[0,0,1,3.6,0,0,0,0]},"t":{"1":[1,14.0,1,9.0,0,0,0,0],"0":[1,36.5,1,24.0,0,0,0,0],"3":[0,0,1,9.6,5,54.0,0,0],"4":[0,0,1,3.6,0,0,0,0],"2":[1,1.0,0,0,3,14.5,0,0]},"s":{"0":[1,18.25,1,6.0,0,0,0,0],"2":[0,0,1,2.4,0,0,0,0],"1":[0,0,0,0,1,5.0,0,0]},"2":{"0":[1,18.25,1,21.0,0,0,0,0],"3":[0,0,1,8.4,0,0,0,0],"2":[0,0,0,0,1,17.5,0,0]}},"b":{}},"tbd":[0,0]},"Upper West Side":{"speed":{"a":{"n":1,"dom":4.0,"sameDay":0.8,"soldN":5},"e":{"n":1,"dom":4.0,"sameDay":0.8,"soldN":5},"b":{"n":0,"dom":null,"sameDay":null,"soldN":0}},"cells":{"a":{"x":{"2":[1,16.0,0,0,0,0,0,0],"3":[1,16.0,0,0,1,6.0,0,0],"1":[0,0,0,0,1,7.0,0,0],"0":[0,0,0,0,1,5.0,0,0]},"t":{"2":[1,16.0,0,0,0,0,0,0],"3":[1,16.0,0,0,1,6.0,0,0],"0":[0,0,0,0,1,2.5,0,0]},"s":{"1":[0,0,0,0,1,3.5,0,0]},"2":{"1":[0,0,0,0,1,3.5,0,0],"0":[0,0,0,0,1,2.5,0,0]}},"e":{"x":{"2":[1,16.0,0,0,0,0,0,0],"3":[1,16.0,0,0,1,6.0,0,0],"0":[0,0,0,0,1,5.0,0,0]},"t":{"2":[1,16.0,0,0,0,0,0,0],"3":[1,16.0,0,0,1,6.0,0,0],"0":[0,0,0,0,1,2.5,0,0]},"2":{"0":[0,0,0,0,1,2.5,0,0]}},"b":{"x":{"1":[0,0,0,0,1,7.0,0,0],"0":[0,0,0,0,1,5.0,0,0]},"s":{"1":[0,0,0,0,1,3.5,0,0]},"2":{"1":[0,0,0,0,1,3.5,0,0],"0":[0,0,0,0,1,2.5,0,0]},"t":{"0":[0,0,0,0,1,2.5,0,0]}}},"tbd":[0,0]}},"all":{"a":{"n":14,"dom":19.0,"sameDay":0.59,"soldN":95},"e":{"n":13,"dom":13.0,"sameDay":0.6,"soldN":94},"b":{"n":2,"dom":48.5,"sameDay":0.0,"soldN":3}},"order":["Downtown","Midtown","Upper East Side","Upper West Side","Northern Manhattan"],"hoods":{"Downtown":["Tribeca","SoHo","NoHo","NoLita","West Village","Greenwich Village","East Village"],"Midtown":["Chelsea","Flatiron","NoMad","Gramercy","Murray Hill","Hudson Yards","Hell's Kitchen","Midtown","Turtle Bay"],"Upper East Side":["Upper East Side"],"Upper West Side":["Upper West Side"],"Northern Manhattan":["Harlem","Hudson Heights"]}}}};
+const WEBHOOK_URL='https://hooks.zapier.com/hooks/catch/25416971/S6ByLBYNJxilHks9/';
+const fmtM=v=>'$'+(v/1e6).toString().replace(/\.0$/,'')+'M';
+const BOR=[['bk','Brooklyn'],['mn','Manhattan']];
+const BEDS=[['0','Studio'],['1','1 bed'],['2','2 bed'],['3','3 bed'],['4','4+ bed']];
+const TIMES=[['now','In the next 6 months',[1,.3,.1,0]],['mid','6 to 18 months',[1,.8,.5,.2]],['later','18 months or more',[1,1,.8,.5]]];
+const B=()=>D.b[st.bor];
+const BAND_LABELS=()=>B().bands.map((v,i,a)=>v==null?fmtM(a[i-1])+'+':fmtM(v));
+const STYLES=[['a','No preference'],['e','Elevator building'],['b','Brownstone or townhouse conversion']];
+const st={step:0,bor:null,nb:[],bed:null,style:null,budget:null,time:null};
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function score(nbs,bed,bi,time,sty){
+  sty=sty||'a';
+  const w=TIMES.find(t=>t[0]===time)[2];
+  let now=0,soon=0,early=0,within=0,total=0,mo=0,moN=0,sd=0,sdN=0,traded=0,fb=false,tbd=0;
+  const DB=B(),mn=st.bor==='mn';let dn=0,dd=0,su=0,sdu=0;
+  nbs.forEach(n=>{
+    const d=DB.nb[n];const c=(d.cells[sty][bed])||{};
+    Object.entries(c).forEach(([b,v])=>{
+      const bl=v[0]+v[2]+v[4]+v[6];total+=bl;
+      if(mn?+b===bi:+b<=bi){within+=bl;now+=v[0];soon+=v[2]+v[4];early+=v[6];}
+    });
+    traded+=d.speed[sty].n;tbd+=d.tbd[0];
+    if(mn){const s=d.speed[sty];if(s.dom!=null){dd+=s.dom*s.n;dn+=s.n;}if(s.sameDay!=null){sdu+=s.sameDay*s.soldN;su+=s.soldN;}return;}
+    const sm=d.speed[sty].soldOutN>=3?d.speed[sty]:d.speed.a, ss=d.speed[sty].n>=4?d.speed[sty]:d.speed.a;
+    if(sty!=='a'&&(sm===d.speed.a||ss===d.speed.a))fb=true;
+    if(sm.months!=null){mo+=sm.months*sm.soldOutN;moN+=sm.soldOutN;}
+    if(ss.sameDay!=null){sd+=ss.sameDay*ss.n;sdN+=ss.n;}
+  });
+  let eff=0;
+  nbs.forEach(n=>{const c=(DB.nb[n].cells[sty][bed])||{};Object.entries(c).forEach(([b,v])=>{if(mn?+b===bi:+b<=bi)eff+=v[0]*w[0]+v[2]*w[1]+v[4]*w[2]+v[6]*w[3];});});
+  let months=moN?mo/moN:null,same=sdN?sd/sdN:null,dom=null;const share=total?within/total:0;
+  if(mn){
+    if(dn<2){const a=DB.all[sty].n>=3?DB.all[sty]:DB.all.a;dom=a.dom;same=a.sameDay;fb=true;}
+    else{dom=dd/dn;same=su?sdu/su:null;}
+  }
+  const pSupply=eff===0?4:eff<=1.5?3:eff<=3.5?2:eff<=6.5?1:0;
+  const pPrice=share<.1?3:share<.25?2:share<.5?1:0;
+  const pSpeed=mn?(dom==null?1:dom<14?2:dom<60?1:0)+(same!=null&&same>=.5?1:0)
+                  :(months==null?1:months<4?2:months<9?1:0)+(same!=null&&same>=.3?1:0);
+  const sc=Math.max(1,Math.min(10,pSupply+pPrice+pSpeed));
+  return {sc,now,soon,early,within,total,months,dom,same,fb,tbd,limited:total<3||(!mn&&traded<4),nodata:total===0&&traded===0};
+}
+function verdict(s){return s<=3?['Very doable','There is real choice here. The work is picking well, not finding one.']:s<=6?['Doable with focus','Options exist, but the good ones go quickly. Being ready matters.']:s<=8?['Hard','Few buildings fit, and they tend to sell fast. Early access is how most buyers get in.']:['Very hard','Almost nothing fits right now. Widening one requirement, or getting in at filing, is the path.'];}
+
+function dial(sc){
+  const cx=100,cy=100,r=80,seg=10,gap=.035;
+  let p='';
+  for(let i=0;i<seg;i++){
+    const a0=Math.PI+(i/seg)*Math.PI+gap,a1=Math.PI+((i+1)/seg)*Math.PI-gap;
+    const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+    const col=i<sc?'var(--terra)':'var(--line)';
+    p+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${col}" stroke-width="22" fill="none"/>`;
+  }
+  return `<svg viewBox="0 0 200 118" role="img" aria-label="Difficulty ${sc} out of 10">${p}<text x="100" y="98" text-anchor="middle" font-family="Ortica Linear,Georgia,serif" font-size="50" font-weight="300" fill="var(--navy)">${sc}</text><text x="100" y="116" text-anchor="middle" font-size="12" font-family="Degular,Arial,sans-serif" letter-spacing="2" fill="var(--olive)">OUT OF 10</text></svg>`;
+}
+
+const MN_RANGES=['Under $2M','$2M to $4M','$4M to $6M','$6M to $10M','$10M and up'];
+const MN_BEDS=[['x','Any size'],['s','Studio or 1 bed'],['2','2 bed'],['t','3+ bed']];
+const Q_BOR={k:'bor',t:'Brooklyn or Manhattan?',h:'Pick the borough you are focused on. You can take the quiz again for the other one.',opts:BOR};
+const MN_STEPS=[Q_BOR,
+ {k:'nb',t:'Which part of Manhattan?',h:'Pick as many areas as you would happily live in.',opts:()=>B().order.map(a=>[a,a,B().hoods[a].length>1?B().hoods[a].join(', '):'']),multi:true},
+ {k:'budget',t:'What is your price range?',h:'Purchase price, before closing costs.',opts:MN_RANGES.map((l,i)=>[String(i),l])},
+ {k:'style',t:'What kind of building?',h:'Elevator buildings are usually larger, with 10 or more units. Conversions are usually 2 to 6 units in a brownstone or townhouse.',opts:STYLES},
+ {k:'time',t:'When do you want to move?',h:'New buildings take time. This changes which ones count for you.',opts:TIMES.map(t=>[t[0],t[1]])},
+ {k:'bed',t:'Any bedroom must-haves?',h:'Optional. Pick Any size if price and location matter more than layout.',opts:MN_BEDS}];
+const BK_STEPS=[Q_BOR,
+ {k:'nb',t:'Where are you looking?',h:'Pick as many neighborhoods as you would happily live in.',opts:()=>Object.keys(B().nb).sort().map(n=>[n,n]),multi:true},
+ {k:'bed',t:'How many bedrooms?',h:'The minimum you need, not the dream.',opts:BEDS},
+ {k:'style',t:'What kind of building?',h:'Elevator buildings are usually larger, with 10 or more units. Conversions are usually 2 to 6 units in a brownstone or townhouse.',opts:STYLES},
+ {k:'budget',t:'What is your top budget?',h:'Purchase price, before closing costs.',opts:()=>{const L=BAND_LABELS(),a=B().bands;return L.map((l,i)=>[String(i),a[i]==null?'Over '+fmtM(a[i-1]):'Up to '+l]);}},
+ {k:'time',t:'When do you want to move?',h:'New buildings take time. This changes which ones count for you.',opts:TIMES.map(t=>[t[0],t[1]])}
+];
+const SS=()=>st.bor==='mn'?MN_STEPS:BK_STEPS;
+
+function render(){
+  if(st.step<SS().length) return renderQ();
+  renderResult();
+}
+function renderQ(){
+  const steps=SS(),s=steps[st.step];const opts=typeof s.opts==='function'?s.opts():s.opts;
+  const val=st[s.k];
+  const isOn=v=>s.multi?val.includes(v):val===v;
+  const ok=s.multi?val.length>0:val!=null;
+  app.innerHTML=`<div class="prog">${steps.map((_,i)=>`<i class="${i<=st.step?'on':''}"></i>`).join('')}</div>
+  <section class="q"><h2>${esc(s.t)}</h2><p class="hint">${esc(s.h)}</p>
+  <div class="chips">${opts.map(([v,l,sub])=>`<button class="chip" data-v="${esc(v)}" aria-pressed="${isOn(v)}">${esc(l)}${sub?`<small>${esc(sub)}</small>`:''}</button>`).join('')}</div>
+  <div class="nav">${st.step?'<button class="btn ghost" id="back">Back</button>':'<span></span>'}<button class="btn" id="next" ${ok?'':'disabled'}>${st.step===steps.length-1?'See my score':'Next'}</button></div></section>`;
+  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    const v=b.dataset.v;
+    if(s.multi){st[s.k]=val.includes(v)?val.filter(x=>x!==v):[...val,v];render();}
+    else{if(s.k==='bor'&&st.bor!==v){st.nb=[];st.budget=null;st.bed=null;}st[s.k]=v;st.step++;render();}
+  });
+  const nx=document.getElementById('next');nx.onclick=()=>{st.step++;render();};
+  const bk=document.getElementById('back');if(bk)bk.onclick=()=>{st.step--;render();};
+}
+function renderResult(){
+  const BL=BAND_LABELS(),top=BL.length-1,mn=st.bor==='mn';
+  const bi=+st.budget,r=score(st.nb,st.bed,bi,st.time,st.style);
+  const [vt,vp]=r.nodata?['Not enough data yet','I have not tracked enough new buildings that match this to score it. That can mean very little is being built here, so a resale search may be the better route.']:verdict(r.sc);
+  const bedL=mn?({x:'home',s:'studio or 1 bed',2:'2 bed',t:'3+ bed'})[st.bed]:BEDS.find(b=>b[0]===st.bed)[1].toLowerCase();
+  const styL=st.style==='e'?' elevator building':st.style==='b'?' brownstone or townhouse conversion':'';
+  const where=st.nb.length>2?st.nb.length+' neighborhoods':st.nb.join(' and ');
+  let tip='';
+  if(mn){const alt=[bi+1,bi-1].filter(i=>i>=0&&i<=top).map(i=>[i,score(st.nb,st.bed,i,st.time,st.style)]).filter(x=>x[1].within>0)[0];
+    if(alt)tip=`The ${MN_RANGES[alt[0]]} range has ${alt[1].within} building${alt[1].within>1?'s':''} that fit everything else${alt[1].sc<r.sc?' and would score '+alt[1].sc:''}.`;}
+  else if(bi<top){const up=score(st.nb,st.bed,bi+1,st.time,st.style);const more=up.within-r.within;
+    if(more>0)tip=`Stretching to ${BL[bi+1]} would add about ${more} more building${more>1?'s':''} to your list${up.sc<r.sc?' and bring your score to '+up.sc:''}.`;}
+  if(!tip&&st.time==='now'&&r.early+r.soon>0)tip='Several buildings that fit are still early in the process. If you can wait a year, your score improves.';
+  const fmtMo=r.months==null?'n/a':r.months<1?'under 1':Math.round(r.months);
+  app.innerHTML=`<div class="dialbox"><div class="fig">${r.nodata?'':dial(r.sc)}</div>
+  <div class="verdict"><p class="kick">Your difficulty score</p><h2>${esc(vt)}</h2><p>${esc(vp)}</p></div></div>
+  <p style="color:var(--olive);margin:6px 0 0">A ${esc(bedL)}${st.style!=='a'?' in a'+esc(styL):''}, ${mn?esc(MN_RANGES[bi].replace(/^U/,'u').replace(/ and up$/,' and up')):bi===top?'over '+esc(BL[bi-1]):'up to '+esc(BL[bi])}, in ${esc(where)}.</p>
+  <div class="figs">
+   <div><b>${r.now}</b><span>${r.now===1?'building':'buildings'} selling now ${mn?'in your price range':'near your budget'}</span></div>
+   <div><b>${r.soon+r.early}</b><span>coming soon that fit (${r.early} still pre-filing)</span></div>
+   ${mn?`<div><b>${r.dom==null?'n/a':Math.round(r.dom)}${r.dom==null?'':' days'}</b><span>typical days on market${r.same!=null?`. ${Math.round(r.same*100)}% of sales went to contract the day they listed`:''}</span></div>`
+   :`<div><b>${fmtMo}${r.months==null?'':' mo'}</b><span>typical time to sell out${r.same!=null?`, ${Math.round(r.same*100)}% had same-day contracts`:''}</span></div>`}
+  </div>
+  ${tip?`<p class="tip">${esc(tip)}</p>`:''}
+  ${r.tbd>0?`<p class="tip">Plus ${r.tbd} more building${r.tbd>1?'s':''} in ${mn?(st.nb.length>1?'these areas':'this area'):(st.nb.length>1?'these neighborhoods':'this neighborhood')} that ${r.tbd>1?'have':'has'} not shared unit sizes or prices yet. They are not in your score.</p>`:''}
+  ${r.fb&&!r.nodata?(mn?'<p class="tip">Few buildings here are selling right now, so the speed figures use all Manhattan new development I track. In Manhattan the best units often sell before they are ever listed, which is why early access matters so much.</p>':'<p class="tip">Few buildings of this type have sold out here yet, so the speed figures use all new development in the area.</p>'):''}
+  ${r.limited&&!r.nodata?'<p class="tip">I track only a few buildings that match this, so treat the score as a rough read.</p>':''}
+  <section class="gate" id="gate"><p class="kick">The full list</p><h3>Want the <em>actual buildings?</em></h3>
+  <p style="margin:0">I'll send you the list that matches your search:</p>
+  <ul><li>Each building's address and what stage it's in</li><li>${mn&&st.bed==='x'?'Estimated prices by unit size':'Estimated prices for your bedroom count'}</li><li>Which ones you can still get early access to</li></ul>
+  <div class="blur" aria-hidden="true"><div></div><div></div><div></div></div>
+  <form id="f" novalidate><div class="row"><div class="field"><label for="fn">First name</label><input id="fn" autocomplete="given-name" required></div>
+  <div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" required></div></div>
+  <div class="field"><label for="ph">Phone (optional)</label><input id="ph" type="tel" autocomplete="tel"></div>
+  <div class="field"><label for="nt">Anything else I should know? (optional)</label><textarea id="nt" rows="2"></textarea></div>
+  <label class="optin"><input type="checkbox" id="oi"><span>Also send me ${mn?'Manhattan and ':''}new development updates in my newsletter. Unsubscribe anytime.</span></label>
+  <p id="err" style="color:var(--blush);margin:0 0 10px" hidden>Please add your name and a valid email.</p>
+  <button class="btn" type="submit">Send me the buildings</button></form>
+  <p class="small">Prices are estimates from offering plans, filings and comparable sales, not list prices. Based on my tracking as of ${esc(new Date(D.updated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}))}. Katie Johnson, Licensed Real Estate Salesperson, Decode Real Estate.</p></section>
+  <button class="btn ghost again" id="again">Start over</button>
+  <footer class="foot"><img src="logo-navy.png" alt="Decode Real Estate"><span>@katiekeatejohnson</span></footer>`;
+  document.getElementById('again').onclick=()=>{Object.assign(st,{step:0,bor:null,nb:[],bed:null,style:null,budget:null,time:null});render();window.scrollTo(0,0);};
+  document.getElementById('f').onsubmit=async e=>{
+    e.preventDefault();
+    const fn=document.getElementById('fn').value.trim(),em=document.getElementById('em').value.trim();
+    const err=document.getElementById('err');
+    if(!fn||!/^\S+@\S+\.\S+$/.test(em)){err.hidden=false;return;}
+    const payload={first_name:fn,email:em,phone:document.getElementById('ph').value.trim(),notes:document.getElementById('nt').value.trim(),newsletter_opt_in:document.getElementById('oi').checked,
+      borough:st.bor,neighborhoods:st.nb,beds:st.bed,building_type:st.style,budget:mn?MN_RANGES[bi]:(bi===top?'over '+BL[bi-1]:'up to '+BL[bi]),
+      beds_label:mn?({x:'Any size',s:'Studio or 1 bed',2:'2 bed',t:'3+ bed'})[st.bed]:BEDS.find(x=>x[0]===st.bed)[1],
+      building_type_label:STYLES.find(x=>x[0]===st.style)[1],timeline_label:TIMES.find(x=>x[0]===st.time)[1],
+      price_min:mn?[null,2e6,4e6,6e6,10e6][bi]:(bi===top?B().bands[bi-1]:null),price_max:mn?[2e6,4e6,6e6,10e6,null][bi]:(B().bands[bi]),timeline:st.time,score:r.sc,verdict:vt,source:'new-dev-search-quiz',page:location.href,submitted:new Date().toISOString()};
+    let sent=false;
+    if(WEBHOOK_URL){try{await fetch(WEBHOOK_URL,{method:'POST',body:JSON.stringify(payload)});sent=true;}catch(x){}}
+    document.getElementById('gate').innerHTML=`<div class="done"><h3>Thanks, ${esc(fn)}.</h3><p style="margin:0">I'll put together the buildings that fit your search and email them to you within a day.</p>${sent?'':'<p class="small">Something went wrong sending this. Please email me at katie@decodenyc.com and I will send your list.</p>'}</div>`;
+  };
+}
+render();
+}
+</script>
+</body>
+</html>
